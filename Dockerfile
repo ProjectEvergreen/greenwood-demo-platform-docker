@@ -6,8 +6,8 @@
 
 # Want to help us make this template better? Share your feedback here: https://forms.gle/ybq9Krt8jtBL3iCk7
 
-ARG NODE_VERSION=22.18.0
-ARG GREENWOOD_VERSION=latest
+ARG NODE_VERSION=24.13.1
+ARG GREENWOOD_VERSION=0.35.0
 
 ################################################################################
 # Use node image for base image for all stages.
@@ -20,6 +20,8 @@ WORKDIR /usr/src/app
 ################################################################################
 # Create a stage for installing production dependencies.
 FROM base AS deps
+
+ARG GREENWOOD_VERSION
 
 # Download dependencies as a separate step to take advantage of Docker's caching.
 # Leverage a cache mount to /root/.npm to speed up subsequent builds.
